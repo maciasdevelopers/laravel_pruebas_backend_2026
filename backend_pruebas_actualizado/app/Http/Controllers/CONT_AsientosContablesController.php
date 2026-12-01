@@ -95,6 +95,7 @@ class CONT_AsientosContablesController extends Controller
             ->orderByDesc('fecha')
             ->orderByDesc('id')
             ->paginate($datos['per_page'] ?? 10, ['*'], 'page', $datos['page'] ?? 1);
+            
         $idsAsientos = collect($consulta->items())->pluck('id');
         $reversas = $idsAsientos->isEmpty()
             ? collect()

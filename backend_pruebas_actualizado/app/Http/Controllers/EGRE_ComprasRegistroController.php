@@ -43,9 +43,10 @@ class EGRE_ComprasRegistroController extends Controller{
     string $monedaEmpresa
   ): void {
     $compra = DB::table('eegr_compras')
-      ->where('id', $compraId)
-      ->where('comprador', $empresaId)
-      ->first(['moneda', 'tipo_de_cambio', 'anticipo', 'folio_compra']);
+    ->where('id', $compraId)
+    ->where('comprador', $empresaId)
+    ->select(['moneda', 'tipo_de_cambio', 'anticipo', 'folio_compra'])
+    ->first();
 
     $totalCfdi = DB::table('cfdi_vinculacion_compras AS vinculacion')
       ->join(
