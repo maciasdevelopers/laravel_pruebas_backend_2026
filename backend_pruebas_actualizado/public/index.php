@@ -1,11 +1,20 @@
 <?php
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    $origin = $_SERVER['HTTP_ORIGIN'] ?? '*';
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $corsConfig = require __DIR__.'/../config/cors.php';
+    $allowedOrigins = $corsConfig['allowed_origins'] ?? [];
+
+    if (!in_array($origin, $allowedOrigins, true)) {
+        http_response_code(403);
+        exit;
+    }
+
     header("Access-Control-Allow-Origin: $origin");
+    header('Vary: Origin');
     header("Access-Control-Allow-Credentials: true");
-    header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
-    header("Access-Control-Allow-Headers: Origin, Content-Type, Accept, Authorization, X-Requested-With, X-Token-Auth, X-Moriah-Key, x-moriah-key");
+    header("Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS");
+    header("Access-Control-Allow-Headers: Origin, Content-Type, Accept, Authorization, X-Requested-With, X-Token-Auth, X-Moriah-Key, X-App-Env");
     http_response_code(200);
     exit;
 }

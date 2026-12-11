@@ -100,6 +100,7 @@ use App\Http\Controllers\CONT_CuentasContablesController;
 use App\Http\Controllers\CONT_AsientosContablesController;
 use App\Http\Controllers\INGR_FacturacionSATController;
 use App\Http\Controllers\VHUM_RelojChecadorController;
+use App\Http\Controllers\VHUM_RelojChecadorLoginController;
 use App\Http\Controllers\CONT_DeclaracionesController;
 use App\Http\Controllers\Cont_EsquemasImpuestosController;
 use App\Http\Controllers\CONT_ImpuestosController;
@@ -205,6 +206,8 @@ Route::withoutMiddleware(['jwt.auth','refresh.user','refresh.moriah','moriah.con
 Route::withoutMiddleware(['jwt.auth','refresh.user','refresh.moriah','moriah.context','activity.log'])->group(function () {
 	Route::get("listaPaises", [MAIN_PaisController::class, "getListaPais"]);
 	Route::post("usuario_login_main", [MAIN_SessionController::class, "loginUsuarioMain"])->name('login');
+	Route::post("vhum_reloj_checador/login", [VHUM_RelojChecadorLoginController::class, "login"])
+		->middleware('throttle:10,1');
 	Route::get("landingSoluciones", [MAIN_LandingController::class, "listaServicios"]);
 	Route::get("verPublicacionesMin", [TICS_PublicacionesController::class, "listaPublicacionesHome"]);
 	Route::post("ver_publicacion_completa", [TICS_PublicacionesController::class, "verPublicacionCompleta"]);
